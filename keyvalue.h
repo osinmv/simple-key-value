@@ -110,11 +110,11 @@ int _store_insert(struct store* kv, struct container* key, struct container* val
         if (_store_resize(kv) != OK)
             return RESIZEERR;
     }
-    struct container* duplicate = store_get(kv, key->data);
+    struct container* duplicate = store_get(kv, (char *)key->data);
     if (duplicate != NULL) {
         return INSERTERR;
     }
-    unsigned long hsh = _hash(key->data, key->size) % kv->store_size;
+    unsigned long hsh = _hash((char *)key->data, key->size) % kv->store_size;
     struct bucket* bucket = &kv->buckets[hsh];
     struct linked_keyvalue* node = (struct linked_keyvalue*)calloc(1, sizeof(struct linked_keyvalue));
 
@@ -218,8 +218,6 @@ struct container* store_get(struct store* kv, char* key)
 
 int store_destroy(struct store* kv)
 {
-    struct bucket* tmp;
-    struct bucket* next;
     for (size_t i = 0; i < kv->store_size; i++) {
         if (kv->buckets[i].root != NULL)
             _store_free_linked_keyvalue(kv->buckets[i].root);

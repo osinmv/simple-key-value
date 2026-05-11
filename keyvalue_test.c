@@ -67,7 +67,7 @@ bool test_resize()
     return result;
 }
 
-int main(int argc, char const* argv[])
+int main()
 {
     struct test tests[6] = { { test_insert, "insert test" },
                              { test_get, "get test" },
