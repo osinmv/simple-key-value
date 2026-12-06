@@ -142,13 +142,13 @@ int _get_keylen(char* key)
     return key_size + 1;
 }
 
-int store_insert(struct store* kv, char* key, void* value, int value_size)
+int store_insert(struct store* kv, char* key, void* value)
 {
     int key_size = _get_keylen(key);
     if (key_size == KEYERR)
         return INSERTERR;
     struct container key_container = { .data = key, .size = key_size };
-    struct container value_container = { .data = value, .size = value_size };
+    struct container value_container = { .data = value, .size = strlen(value) + 1 };
     return _store_insert(kv, &key_container, &value_container);
 }
 
