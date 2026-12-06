@@ -12,7 +12,7 @@ struct test {
 bool test_insert()
 {
     struct store* kv = store_init();
-    int result = store_insert(kv, "super key", "super value", strlen("super value") + 1);
+    int result = store_insert(kv, "super key", "super value");
     store_destroy(kv);
     return result == OK;
 }
@@ -20,7 +20,7 @@ bool test_insert()
 bool test_get()
 {
     struct store* kv = store_init();
-    store_insert(kv, "super key", "super value", strlen("super value") + 1);
+    store_insert(kv, "super key", "super value");
     struct container* result = store_get(kv, "super key");
     bool ret = result != NULL && strncmp("super value", result->data, strlen("super value") + 1) == 0;
     free_container(result);
@@ -31,7 +31,7 @@ bool test_get()
 bool test_remove()
 {
     struct store* kv = store_init();
-    store_insert(kv, "super key", "super value", strlen("super value") + 1);
+    store_insert(kv, "super key", "super value");
     int result = store_remove(kv, "super key");
     store_destroy(kv);
     return result == OK;
@@ -40,7 +40,7 @@ bool test_remove()
 bool test_remove_nonexistant()
 {
     struct store* kv = store_init();
-    store_insert(kv, "super key", "super value", strlen("super value") + 1);
+    store_insert(kv, "super key", "super value");
     int result = store_remove(kv, "meh key");
     store_destroy(kv);
     return result == DELETEERR;
@@ -60,7 +60,7 @@ bool test_resize()
                        "key16", "key17", "key18", "key19", "key20", "key21", "key22", "key23",
                        "key24", "key25", "key26", "key27", "key28", "key29", "key30", "key31" };
     for (int i = 0; i < 16; i++) {
-        store_insert(kv, keys[i], keys[i], strlen(keys[i]) + 1);
+        store_insert(kv, keys[i], keys[i]);
     }
     bool result = kv->store_size == 32;
     store_destroy(kv);
