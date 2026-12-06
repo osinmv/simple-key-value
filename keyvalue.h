@@ -112,6 +112,7 @@ int _store_insert(struct store* kv, struct container* key, struct container* val
     }
     struct container* duplicate = store_get(kv, (char *)key->data);
     if (duplicate != NULL) {
+		free_container(duplicate);
         return INSERTERR;
     }
     unsigned long hsh = _hash((char *)key->data, key->size) % kv->store_size;
