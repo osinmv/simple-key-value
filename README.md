@@ -15,8 +15,8 @@ Just copy `keyvalue.h` into your project
 
 int main(){
     struct store* kv = store_init();
-    store_insert(kv, "key", "value", strlen("value") + 1);
-    store_insert(kv, "second key", malloc(1024), 1024);
+    store_insert(kv, "key", "value");
+    store_insert(kv, "second key");
     struct container* value = store_get(kv, "key");
     printf("Value: %s of size %d\n", (char*)value->data, value->size);
     free_container(value);
